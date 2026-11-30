@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>브랜드 스토리 | MILDO 밀도</title>
+    <link rel="icon" href="./assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    </script>
+  </head>
+  <body>
+    <!-- 탑바: 스크롤해도 화면 위에 고정 -->
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="topbar__logo" data-bar href="../main_page/index.html" aria-label="MILDO 메인으로 이동"><img src="./assets/logo-mark.svg" width="23" height="21" alt="" /><span>MILDO</span></a>
+        <nav aria-label="주 메뉴"><a class="topbar__main" data-bar href="../main_page/index.html">MAIN</a><a class="topbar__brand" data-bar href="#" aria-current="page">BRAND</a><span class="topbar__category" data-bar>CATEGORY</span></nav>
+        <img class="topbar__account" data-bar src="./assets/account-icon.svg" width="20" height="20" alt="" />
+      </div>
+    </header>
+
+    <div class="page">
+      <main>
+        <!-- 1. 히어로 · Figma 2299:1041 -->
+        <section class="hero" data-tone="light">
+          <img class="hero__bg" src="./스토리 이미지/77eea573-22e2-4682-b925-46dc7911df9c.png" alt="" />
+          <div class="hero__copy">
+            <h1>향의 깊이로,나를 표현하다</h1>
+            <p>누군가의 취향을 따르기보다, 나에게 어울리는 향을 선택합니다. 밀도는 서로 다른 향의 밀도를 겹쳐 각자의 고유한 잔향을 완성합니다</p>
+          </div>
+        </section>
+
+        <!-- 2. 마패의 역사 · Figma 2299:1060 -->
+        <section class="history" data-tone="dark">
+          <div class="history__frame">
+            <div class="history__paper" data-tone="light">
+              <p class="v history__label" aria-label="마패의 역사"><span aria-hidden="true">마<br>패<br>의<br>&nbsp;<br>역<br>사</span></p>
+              <h2>
+                <span class="v history__t1" aria-label="조선 암행어사의 마패,"><span aria-hidden="true">조<br>선<br>&nbsp;<br>암<br>행<br>어<br>사<br>의<br>&nbsp;<br>마<br>패<br>,</span></span>
+                <span class="v history__t2" aria-label="보이지 않는 내면의 위엄과 인장이 되다"><span aria-hidden="true">보<br>이<br>지<br>&nbsp;<br>않<br>는<br>&nbsp;<br>내<br>면<br>의<br>&nbsp;<br>위<br>엄<br>과<br>&nbsp;<br>인<br>장<br>이<br>&nbsp;<br>되<br>다</span></span>
+              </h2>
+              <p class="v history__d1" aria-label="마패가 지녔던 역사적 상징과, 이를 현대인의"><span aria-hidden="true">마<br>패<br>가<br>&nbsp;<br>지<br>녔<br>던<br>&nbsp;<br>역<br>사<br>적<br>&nbsp;<br>상<br>징<br>과<br>,<br>&nbsp;<br>이<br>를<br>&nbsp;<br>현<br>대<br>인<br>의</span></p>
+              <p class="v history__d2" aria-label="일상과 향으로 재해석한 밀도의 3단계 체계를 소개합니다"><span aria-hidden="true">일<br>상<br>과<br>&nbsp;<br>향<br>으<br>로<br>&nbsp;<br>재<br>해<br>석<br>한<br>&nbsp;<br>밀<br>도<br>의<br>&nbsp;<br>3<br>단<br>계<br>&nbsp;<br>체<br>계<br>를<br>&nbsp;<br>소<br>개<br>합<br>니<br>다</span></p>
+            </div>
+            <img class="history__object" data-tone="dark" src="./스토리 이미지/c5acb2aa-812f-4484-a310-479272a4e992 1.png" alt="은쟁반 위에 놓인 초록색 원형 밀도 향수" />
+            <div class="history__copy">
+              <h3>마패, 조선의 길을 열던 증표</h3>
+              <p>조선 시대의 마패(馬牌)는 공무를 수행하는 관리가 역참에서 말을 이용할 수 있도록 발급받은 증표였습니다.</p>
+              <p class="history__copy2">마패에 새겨진 말의 수는 이용할 수 있는 역마의 수를 나타냈습니다. 또한 암행어사가 출두할 때 자신의 신분을 드러내는 상징으로도 사용되었습니다.</p>
+            </div>
+          </div>
+          <img class="history__mapea" data-tone="dark" src="./스토리 이미지/5638d34c-8cb8-4295-916f-14093c819216 1.png" alt="어둠 속에 놓인 말이 새겨진 황동 마패" />
+        </section>
+
+        <!-- 3. 브랜드의 현대적 해석 · Figma 2299:1076 -->
+        <section class="system" data-tone="light">
+          <img class="botanical botanical--light" src="./스토리 이미지/e75c5cd6-6df2-4bb5-b13f-0e6756c5b001 1.png" alt="" />
+          <div class="system__head">
+            <p class="eyebrow">브랜드의 현대적 해석</p>
+            <h2 class="title">마패의 상징을 <strong>향의 깊이로 재해석하다</strong></h2>
+            <p class="lead">밀도는 역사 속 마패의 구분 방식에서 영감을 받아, 향의 깊이와 사용 상황에 따라 선택하는 1·2·3마패 시스템을 제안합니다</p>
+          </div>
+          <article class="card card--1" data-seq="0">
+            <div class="card__copy">
+              <div class="card__top">
+                <p class="card__label">1마패 · DAILY BASE</p>
+                <h3>산뜻한 싱글 착향과 레이어링의 시작</h3>
+                <p class="card__desc">일상에 자연스럽게 스미는 향</p>
+              </div>
+              <div class="card__bottom">
+                <p class="card__scent">대표 향 · 유자 청송</p>
+                <p class="card__note">청유자의 산뜻함과 푸른 솔잎이 어우러지는 가볍고 맑은 데일리 향</p>
+                <p class="card__when">추천 상황 · 출근길과 일상</p>
+              </div>
+            </div>
+            <img class="card__img" src="./스토리 이미지/0be4d167-76b0-4f12-9a20-5f06ee226132 1.png" alt="유자와 솔잎 옆에 놓인 1마패 향수" />
+          </article>
+          <article class="card card--2" data-seq="1">
+            <div class="card__copy">
+              <div class="card__top">
+                <p class="card__label">2마패 — POINT</p>
+                <h3>분위기에 선명함을 더하는 향</h3>
+                <p class="card__desc">깊은 우디함이 어우러져 따뜻한 존재감을 남기는 향</p>
+              </div>
+              <div class="card__bottom">
+                <p class="card__scent">대표 향 · 적송 홍화</p>
+                <p class="card__note">꽃과 나무가 만들어내는 깊은 잔향</p>
+                <p class="card__when">추천 상황 · 늦은 오후와 특별한 만남</p>
+              </div>
+            </div>
+            <img class="card__img" data-tone="dark" src="./스토리 이미지/0930-5 1.png" alt="바위 앞에 놓인 2마패 향수" />
+          </article>
+          <article class="card card--3" data-seq="2">
+            <div class="card__copy">
+              <div class="card__top">
+                <p class="card__label">3마패 — ALL-DAY MASTER</p>
+                <h3>깊고 고요하게 머무는 향</h3>
+                <p class="card__desc">백단의 부드러운 나무 향과 묵향에서 영감받은 깊은 여운을 담은 향</p>
+              </div>
+              <div class="card__bottom">
+                <p class="card__scent">대표 향 · 백단 묵향</p>
+                <p class="card__note">백단과 인센스가 어우러지는 묵직한 잔향</p>
+                <p class="card__when">추천 상황 · 고요한 저녁과 몰입의 시간</p>
+              </div>
+            </div>
+            <img class="card__img" data-tone="dark" src="./스토리 이미지/83df6258-5421-4890-a483-bf5beaa97a98 1.png" alt="백단 나무와 먹 사이에 놓인 3마패 향수" />
+          </article>
+        </section>
+
+        <!-- 4. 밀도의 향 레이어링 · Figma 2299:1125, 향 레이어링 2299:1294 -->
+        <section class="layering" data-tone="dark">
+          <div class="layering__stage">
+            <div class="layering__bg layering__bg--1"><img src="./스토리 이미지/jonas-weckschmied--N_UwPdUs7E-unsplash 1.png" alt="" /></div>
+            <div class="layering__bg layering__bg--2"><img src="./스토리 이미지/philipp-hubert-mX_f_idW_Ms-unsplash 1.png" alt="" /></div>
+            <div class="layering__bg layering__bg--3"><img src="./스토리 이미지/logan-weaver-lgnwvr-Ad-0iBdjPjc-unsplash 1.png" alt="" /></div>
+            <i class="layering__sky" data-tone="light" aria-hidden="true"></i>
+            <div class="layering__head">
+              <p class="eyebrow">밀도의 향 레이어링</p>
+              <h2 class="title">하루의 흐름을 따라,<strong> 향의 밀도를 겹치다</strong></h2>
+            </div>
+            <img class="layering__ring" src="./assets/ellipse.svg" width="911" height="911" alt="" />
+            <div class="layering__copy layering__copy--1"><h3>아침을 여는 맑은 향</h3><p>1마패 유자 청송의 산뜻한 청유자와 푸른 솔잎으로, 하루의 시작에 가볍고 맑은 향을 더합니다</p></div>
+            <div class="layering__copy layering__copy--2"><h3>오후에 더하는 따뜻한 온기</h3><p>2마패 적송 홍화의 화사한 꽃과 깊은 나무 향을 겹쳐, 익숙한 일상에 새로운 분위기를 더합니다</p></div>
+            <div class="layering__copy layering__copy--3"><h3>하루 끝에 머무는 깊은 여운</h3><p>3마패 백단 묵향의 부드러운 우디와 인센스 향으로, 하루의 끝을 차분하고 고요하게 마무리합니다</p></div>
+            <i class="layering__dot layering__dot--1" aria-hidden="true"></i>
+            <div class="layering__step layering__step--1"><p class="layering__no">STEP 01</p><p class="layering__time">08:00 AM</p></div>
+            <i class="layering__dot layering__dot--2" aria-hidden="true"></i>
+            <div class="layering__step layering__step--2"><p class="layering__no">STEP 02</p><p class="layering__time">01:00 PM</p></div>
+            <i class="layering__dot layering__dot--3" aria-hidden="true"></i>
+            <div class="layering__step layering__step--3"><p class="layering__no">STEP 03</p><p class="layering__time">08:00 PM</p></div>
+          </div>
+        </section>
+
+        <!-- 5. 향을 지니는 방식 · Figma 2299:1142 -->
+        <section class="carry" data-tone="dark">
+          <img class="botanical botanical--dark" src="./스토리 이미지/e75c5cd6-6df2-4bb5-b13f-0e6756c5b001 1.png" alt="" />
+          <div class="carry__head">
+            <h2 class="title">향을 지니는 방식에, <strong>마패의 의미를 더하다</strong></h2>
+            <p class="lead">조선 마패에서 영감을 받은 결착 구조와 휴대하기 좋은 원형 디자인. 향수를 단순한 용기가 아닌, 일상에 지니는 작은 오브제로 재해석했습니다</p>
+          </div>
+          <div class="carry__specs">
+            <div class="spec">
+              <p class="spec__key">전통의 현대적 재해석</p>
+              <div class="spec__body"><h3>향수에 담아낸 조선 마패의 장식미</h3><p>비취빛 원형 바디와 황동빛 마패 메달, 붉은 매듭 장식까지,<br>한국적인 디테일을 현대적인 형태로 풀어내 향수이면서<br>일상에 지니는 하나의 오브제로 완성했습니다</p></div>
+            </div>
+            <div class="spec">
+              <p class="spec__key">일상 속 사용 경험</p>
+              <div class="spec__body"><h3>가방에 지니고, 필요한 순간 향을 더하다</h3><p>가방에 가볍게 걸어두고, 향이 필요한 순간 손쉽게 꺼내<br>사용하는 포켓 퍼퓸 외출과 이동이 잦은 일상에서도<br>나만의 향을 가까이 지닐 수 있습니다</p></div>
+            </div>
+            <div class="spec spec--tight">
+              <p class="spec__key">제품 디테일 01</p>
+              <div class="spec__body"><h3>마패의 상징을 담은 결착 디테일</h3><p>황동빛 마패 장식과 붉은 매듭, 연결 고리를 활용해 가방이나<br>벨트에 걸어 지닐 수 있도록 디자인했습니다</p></div>
+            </div>
+            <div class="spec spec--tight">
+              <p class="spec__key">제품 디테일 02</p>
+              <div class="spec__body"><h3>간편한 사용을 고려한 분사구 구조</h3><p>원형 바디 상단에 분사구를 배치하고 주변을 감싸는 형태로<br>설계해, 휴대성과 사용 편의성을 함께 고려했습니다</p></div>
+            </div>
+          </div>
+          <img class="carry__img carry__img--lab" data-seq="0" src="./스토리 이미지/Frame 338.png" alt="조향 도구와 향료가 놓인 작업대" />
+          <img class="carry__img carry__img--bag" data-seq="1" src="./스토리 이미지/dcfa0b40-2ee3-4c0e-b775-b43392e2113e 1.png" alt="갈색 가방에 걸린 초록색 원형 밀도 향수" />
+          <img class="carry__img carry__img--incense" data-seq="2" src="./스토리 이미지/0929-2 1.png" alt="돌 홀더 위에서 피어오르는 인센스" />
+        </section>
+
+        <!-- 6. 자연의 향 · Figma 2299:1174 -->
+        <section class="nature" data-tone="light">
+          <div class="nature__stage">
+            <img class="nature__paper" src="./assets/ingredient-paper.jpg" alt="" />
+            <div class="nature__items">
+              <div class="ingredient" style="--i:0">
+                <div class="flag" style="--x:250">
+                  <div class="flag__pole"><p class="flag__text" aria-label="하동 청유자 · 靑柚子"><span aria-hidden="true">하<br>동<br>&nbsp;<br>청<br>유<br>자<br>·<br><em>靑<br>柚<br>子</em></span></p></div>
+                  <img class="flag__tip" src="./assets/polygon.svg" width="66" height="57" alt="" />
+                </div>
+                <img class="ingredient__img" style="--x:140;--w:407" src="./스토리 이미지/yy.png" alt="청유자" />
+              </div>
+              <div class="ingredient" style="--i:1">
+                <div class="flag" style="--x:603">
+                  <div class="flag__pole"><p class="flag__text" aria-label="지리산 적송 · 赤松"><span aria-hidden="true">지<br>리<br>산<br>&nbsp;<br>적<br>송<br><em>·<br>赤<br>松</em></span></p></div>
+                  <img class="flag__tip" src="./assets/polygon.svg" width="66" height="57" alt="" />
+                </div>
+                <img class="ingredient__img" style="--x:547;--w:422" src="./스토리 이미지/uu.png" alt="솔잎과 솔방울, 적송 껍질" />
+              </div>
+              <div class="ingredient" style="--i:2">
+                <div class="flag" style="--x:1013">
+                  <div class="flag__pole"><p class="flag__text" aria-label="백단향 · 白檀"><span aria-hidden="true"><em>백<br>단<br>향<br>·<br>白<br>檀</em></span></p></div>
+                  <img class="flag__tip" src="./assets/polygon.svg" width="66" height="57" alt="" />
+                </div>
+                <img class="ingredient__img" style="--x:977;--w:336" src="./스토리 이미지/yd.png" alt="백단 나무" />
+              </div>
+              <div class="ingredient" style="--i:3">
+                <div class="flag" style="--x:1407">
+                  <div class="flag__pole"><p class="flag__text" aria-label="송연묵향 · 松煙墨香"><span aria-hidden="true"><em>송<br>연<br>묵<br>향<br>·<br>松<br>煙<br>墨<br>香</em></span></p></div>
+                  <img class="flag__tip" src="./assets/polygon.svg" width="66" height="57" alt="" />
+                </div>
+                <img class="ingredient__img" style="--x:1313;--w:436" src="./스토리 이미지/uo.png" alt="송연묵" />
+              </div>
+            </div>
+            <div class="nature__head">
+              <h2 class="title">자연의 향에 <strong>한국의 정서를 담다</strong></h2>
+              <p class="lead">청유자와 적송, 백단의 향에 전통 먹의 고요한 정취를 더해 밀도만의 향을 완성합니다</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 일상에 머무는 밀도 · Figma 2299:1196 (메인 페이지와 동일) -->
+        <section class="lifestyle" data-tone="dark" aria-labelledby="lifestyle-title">
+          <div class="lifestyle__canvas">
+            <div class="lifestyle__stage">
+              <img class="lifestyle__orchid lifestyle__orchid--pink" src="./스토리 이미지/070f681e-0e68-4af1-a148-65503b0b4e01 1.png" alt="" aria-hidden="true" />
+              <img class="lifestyle__orchid lifestyle__orchid--butterfly" src="./스토리 이미지/c62c76ca-57d2-4604-abb5-fe534d3839d2 1.png" alt="" aria-hidden="true" />
+              <img class="lifestyle__orchid lifestyle__orchid--right" src="./스토리 이미지/b69542d4-91d4-42e2-a8d4-ca20b5bf4605 1.png" alt="" aria-hidden="true" />
+  
+              <header class="lifestyle__heading">
+                <h2 id="lifestyle-title">
+                  <span class="lifestyle__title-small">향을 넘어,</span>
+                  <span class="lifestyle__title-large">일상에 머무는 밀도</span>
+                </h2>
+                <div class="lifestyle__divider">
+                  <span class="lifestyle__line" aria-hidden="true"></span>
+                  <ul class="lifestyle__tags" aria-label="밀도의 경험">
+                    <li>調香體驗</li>
+                    <li>膳物包裝</li>
+                    <li>養生儀式</li>
+                  </ul>
+                  <span class="lifestyle__line" aria-hidden="true"></span>
+                </div>
+              </header>
+  
+              <article class="lifestyle__row lifestyle__row--atelier">
+                <div class="lifestyle__media lifestyle__media--atelier">
+                  <img src="./스토리 이미지/Frame 10.png" alt="한국적인 공간에 향료가 놓인 밀도 프라이빗 아틀리에" />
+                </div>
+                <div class="lifestyle__copy">
+                  <p class="lifestyle__label">PRIVATE ATELIER · 1:1 조향 체험</p>
+                  <div class="lifestyle__body">
+                    <div class="lifestyle__text">
+                      <h3>프라이빗 아틀리에</h3>
+                      <p class="lifestyle__description">16가지 향료를 직접 시향하고, 세 단계 마패의 향을 겹쳐 나에게 어울리는 조합을 완성하는 특별한 조향 경험</p>
+                    </div>
+                    <div class="lifestyle__links"><span>예약하기</span><span>향 취향 진단하기</span></div>
+                  </div>
+                </div>
+              </article>
+  
+              <article class="lifestyle__row lifestyle__row--gift">
+                <div class="lifestyle__copy">
+                  <p class="lifestyle__label">GIFT PACKAGING · 전통 선물 포장</p>
+                  <div class="lifestyle__body">
+                    <div class="lifestyle__text">
+                      <h3><span class="lifestyle__h-space"> </span><strong>능화창</strong><span class="lifestyle__h-space"> </span><span class="lifestyle__h-light">선물 포장</span></h3>
+                      <p class="lifestyle__description">능화창의 섬세한 문양과 보자기의 단정한 매듭. 향을 건네는 순간에도 한국적인 아름다움과 정성을 담다</p>
+                    </div>
+                    <div class="lifestyle__links"><span>옵션 선택</span></div>
+                  </div>
+                </div>
+                <div class="lifestyle__media lifestyle__media--gift" data-tone="light" data-tone-until=".8">
+                  <img src="./스토리 이미지/Frame 271.png" alt="능화창 문양이 새겨진 밀도 선물 상자와 초록색 보자기" />
+                </div>
+              </article>
+  
+              <article class="lifestyle__row lifestyle__row--guasha">
+                <div class="lifestyle__media lifestyle__media--guasha">
+                  <img src="./스토리 이미지/69720c1a-69df-4651-958a-c859b8c6d7dd 1.png" alt="자개 괄사와 롤온 오일, 파우치가 담긴 밀도 기프트 세트" />
+                </div>
+                <div class="lifestyle__copy">
+                  <p class="lifestyle__label">MILDO GUA SHA · 일상의 케어</p>
+                  <div class="lifestyle__body">
+                    <div class="lifestyle__text">
+                      <h3>괄사 기프트 세트</h3>
+                      <p class="lifestyle__description">자개 괄사와 롤온 오일, 전용 파우치를 하나에 담았습니다. 향과 손길로 하루를 정돈하는 일상의 작은 리추얼</p>
+                    </div>
+                    <div class="lifestyle__links"><span>기프트 세트 보러가기</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 8. 푸터 · Figma 2299:1240 (메인 페이지와 동일) -->
+      <footer class="site-footer" data-tone="dark" id="site-footer">
+        <div class="site-footer__canvas">
+          <div class="site-footer__stage">
+            <div class="site-footer__bottle">
+              <img src="./스토리 이미지/4e8dd458-93f9-4646-93dc-5abf907e4da8 1.png" alt="어둠 속에 놓인 초록색 밀도 향수" />
+            </div>
+  
+            <div class="site-footer__paper" data-tone="light">
+              <div class="site-footer__texture site-footer__texture--left" aria-hidden="true"><img src="./assets/footer-paper.jpg" alt="" /></div>
+              <div class="site-footer__texture site-footer__texture--right" aria-hidden="true"><img src="./스토리 이미지/75cb0a70362c2c1df648e21ba985c73f 2.png" alt="" /></div>
+  
+              <div class="site-footer__panel site-footer__panel--moon" aria-hidden="true">
+                <img src="./스토리 이미지/8315d1b2-9672-4e9c-9422-a92aa9a89989 1.png" alt="" />
+              </div>
+              <div class="site-footer__panel site-footer__panel--door" aria-hidden="true">
+                <img src="./스토리 이미지/9b2617d1-7729-4286-bd24-119894786ffe 1.png" alt="" />
+              </div>
+              <div class="site-footer__panel site-footer__panel--pine" aria-hidden="true">
+                <img src="./스토리 이미지/75b07bbc-9492-41fa-9908-5bfa9d5ef50c 1.png" alt="" />
+              </div>
+  
+              <p class="site-footer__est">EST. 2026 · HAUTE PERFUMERY OF JOSEON HERITAGE · 밀도 (MILDO)</p>
+  
+              <div class="site-footer__poem">
+                <p class="site-footer__hanja" aria-label="밀도">密<br />度</p>
+                <div class="site-footer__poem-cols">
+                  <p class="site-footer__poem-main" aria-label="조선의 묵향과 바람, 당신의 하루에 고유한 품격과 서사가 되다">
+                    <span aria-hidden="true">조<br />선<br />의<br />&nbsp;<br />묵<br />향<br />과<br />&nbsp;<br />바<br />람<br />,</span>
+                    <span aria-hidden="true">당<br />신<br />의<br />&nbsp;<br />하<br />루<br />에<br />&nbsp;<br />고<br />유<br />한<br />&nbsp;<br />품<br />격<br />과<br />&nbsp;<br />서<br />사<br />가<br />&nbsp;<br />되<br />다</span>
+                  </p>
+                  <p class="site-footer__poem-sub" aria-label="복잡한 일상 속에서 나 자신을 증명하는 가장 기품 있는 향의 밀도를 완성해 보세요">
+                    <span aria-hidden="true">복<br />잡<br />한<br />&nbsp;<br />일<br />상<br />&nbsp;<br />속<br />에<br />서<br />&nbsp;<br />나<br />&nbsp;<br />자<br />신<br />을</span>
+                    <span aria-hidden="true">증<br />명<br />하<br />는<br />&nbsp;<br />가<br />장<br />&nbsp;<br />기<br />품<br />&nbsp;<br />있<br />는<br />&nbsp;<br />향<br />의<br />&nbsp;<br />밀<br />도<br />를<br />&nbsp;<br />완<br />성<br />해<br />&nbsp;<br />보<br />세<br />요</span>
+                  </p>
+                </div>
+              </div>
+  
+              <div class="site-footer__wordmark" aria-hidden="true"><p>MILDO</p></div>
+            </div>
+  
+            <div class="site-footer__info">
+              <div class="site-footer__brand">
+                <div class="site-footer__identity">
+                  <div class="site-footer__logo">
+                    <img src="./assets/footer-logo.svg" width="74" height="69" alt="" />
+                    <p>MILDO</p>
+                  </div>
+                  <div class="site-footer__tagline">
+                    <p>짙은 연기 속, 나를 각인시키는 향의 밀도.</p>
+                    <p>조선 암행어사 마패 헤리티지 &amp; 100% 커스텀 레이어링 하우스.</p>
+                    <p>MILDO Haute Perfumery House · Seoul, Korea</p>
+                  </div>
+                </div>
+                <span class="site-footer__rule" aria-hidden="true"></span>
+              </div>
+              <nav class="site-footer__links" aria-label="하단 메뉴">
+                <div class="site-footer__col site-footer__col--collection">
+                  <h2>마패 컬렉션</h2>
+                  <a href="../main_page/index.html#scent-system-title">1마패 · 일상 Base (3종)</a>
+                  <a href="../main_page/index.html#mapea-second-title">2마패 · 감성 Point (4종)</a>
+                  <a href="../main_page/index.html#mapea-third-title">3마패 · 시그니처 Master (4종)</a>
+                  <a href="../main_page/index.html#fragrance-story-title">웰니스 오브제 (3종)</a>
+                  <a href="../main_page/index.html#discovery-title">스페셜 기프트 &amp; 킷 (2종)</a>
+                </div>
+                <div class="site-footer__col site-footer__col--brand">
+                  <h2>브랜드 &amp; 조향 철학</h2>
+                  <a href="../main_page/index.html#story-title">한국 자연 원료 &amp; 조향 철학</a>
+                  <a href="../main_page/index.html#scent-system-title">밀도 3단계 레이어링 리추얼</a>
+                  <a href="../main_page/index.html#process-title">휴대용 마패 오브제 &amp; 공예</a>
+                  <a href="../main_page/index.html#process-title">안전 조향 &amp; 원료 투명성 기준</a>
+                </div>
+                <div class="site-footer__col site-footer__col--support">
+                  <h2>고객 지원 &amp; 서비스</h2>
+                  <a href="../main_page/index.html#discovery-title">19,000원 웰컴 크레딧 디스커버리 킷</a>
+                  <a href="../main_page/index.html#lifestyle-title">밀도 전통 선물 패키징 안내</a>
+                  <a href="../main_page/index.html#lifestyle-title">프라이빗 아틀리에 사전 신청</a>
+                  <a href="../main_page/index.html#lifestyle-title">30초 나만의 마패 향 찾기</a>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
