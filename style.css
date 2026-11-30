@@ -103,23 +103,26 @@ a { color: inherit; text-decoration: none; }
 .lead { color: #63685f; font: 500 calc(var(--u) * 18) / calc(var(--u) * 25) "Pretendard", "Noto Sans KR Hanja", sans-serif; letter-spacing: calc(var(--u) * -.36); white-space: nowrap; }
 
 /* 1. 히어로 */
-.hero { height: calc(var(--u) * 1080); background: #fff; }
-.hero__bg { position: absolute; top: 0; left: 0; width: calc(var(--u) * 1920); height: calc(var(--u) * 1080); }
+.hero { height: calc(var(--u) * 950); background: #fff; }
+.hero__bg { position: absolute; top: 0; left: calc(var(--u) * -880); width: calc(var(--u) * 2850); height: calc(var(--u) * 950); object-fit: cover; }
 .topbar { position: fixed; z-index: 100; top: 0; right: 0; left: 0; container-type: inline-size; pointer-events: none; }
 .topbar__inner { --u: calc(100cqw / 1920); position: relative; height: calc(var(--u) * 104); }
 .topbar img { display: block; max-width: none; }
-.topbar a { pointer-events: auto; }
-/* 밝은 배경 위: Figma 색(#18181b), 어두운 배경 위: 흰색 */
-.topbar [data-bar] { color: #18181b; transition: color 400ms ease, filter 400ms ease; }
-.topbar [data-bar].is-on-dark { color: #fff; }
+.topbar a, .topbar nav > * { pointer-events: auto; }
+/* 밝은 배경 위: Figma 색(#1b1b1b), 어두운 배경 위: 흰색 */
+.topbar :where([data-bar]) { color: #1b1b1b; transition: color 300ms ease, background-color 300ms ease, filter 300ms ease; }
+.topbar :where([data-bar].is-on-dark) { color: #fff; }
 .topbar .is-on-dark img, .topbar img.is-on-dark { filter: brightness(0) invert(1); }
-.topbar nav > * { position: absolute; top: calc(var(--u) * 44); font: 300 calc(var(--u) * 13.5) / calc(var(--u) * 16) "Pretendard", "Noto Sans KR Hanja", sans-serif; white-space: nowrap; }
-.topbar nav .topbar__main { left: calc(var(--u) * 827); }
-.topbar nav .topbar__brand { left: calc(var(--u) * 920); }
-.topbar nav .topbar__category { left: calc(var(--u) * 1024); }
-.topbar__logo img { transition: filter 400ms ease; position: absolute; top: calc(var(--u) * 41); left: calc(var(--u) * 140); width: calc(var(--u) * 23); height: calc(var(--u) * 21); }
-.topbar__logo span { position: absolute; top: calc(var(--u) * 40); left: calc(var(--u) * 168); font: 500 calc(var(--u) * 20) / calc(var(--u) * 24) "Cormorant Infant", serif; white-space: nowrap; }
-.topbar__account { position: absolute; top: calc(var(--u) * 42); left: calc(var(--u) * 1760); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+/* Figma 탑바 2303:2086 */
+.topbar nav { position: absolute; top: calc(var(--u) * 46); left: calc(var(--u) * 799.5); display: flex; gap: calc(var(--u) * 20); }
+.topbar nav > * { display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 90); height: calc(var(--u) * 32); font: 400 calc(var(--u) * 13.5) / calc(var(--u) * 16) "Pretendard", "Noto Sans KR Hanja", sans-serif; white-space: nowrap; }
+.topbar nav .topbar__category { width: calc(var(--u) * 101); }
+/* Figma 탑바 hover 2303:2521 · hover-w 2303:2514 */
+.topbar nav > *:hover, .topbar nav > a:focus-visible { background: #1e2128; color: #fff; }
+.topbar nav > .is-on-dark:hover, .topbar nav > a.is-on-dark:focus-visible { background: #fff; color: #1e2128; }
+.topbar__logo img { transition: filter 300ms ease; position: absolute; top: calc(var(--u) * 51); left: calc(var(--u) * 140); width: calc(var(--u) * 23); height: calc(var(--u) * 21); }
+.topbar__logo span { position: absolute; top: calc(var(--u) * 50); left: calc(var(--u) * 168); font: 500 calc(var(--u) * 20) / calc(var(--u) * 24) "Cormorant Infant", serif; white-space: nowrap; }
+.topbar__account { position: absolute; top: calc(var(--u) * 52); left: calc(var(--u) * 1760); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 .hero__copy { position: absolute; top: calc(var(--u) * 665); left: calc(var(--u) * 140); width: calc(var(--u) * 561); }
 .hero__copy h1 { position: relative; top: calc(var(--u) * -1); color: #fff; font: 700 calc(var(--u) * 50) / calc(var(--u) * 70) "Bookk Myungjo", serif; letter-spacing: calc(var(--u) * -1); white-space: nowrap; }
 .hero__copy p { margin-top: calc(var(--u) * 10); color: #e5e5e5; font: 500 calc(var(--u) * 18) / calc(var(--u) * 25) "Pretendard", "Noto Sans KR Hanja", sans-serif; letter-spacing: calc(var(--u) * -.36); }
@@ -129,6 +132,8 @@ a { color: inherit; text-decoration: none; }
 .history__paper { position: absolute; top: calc(var(--u) * 112); left: calc(var(--u) * 140); width: calc(var(--u) * 1780); height: calc(var(--u) * 897); overflow: hidden; background: #edebe7; color: #1b1b1b; }
 .v { position: absolute; display: block; text-align: center; white-space: nowrap; transform: translateX(-50%); }
 .v span { display: block; }
+.v__gap { display: block; height: calc(var(--u) * 22); } /* 띄어쓰기 간격 (Figma 38 → 22) */
+.history__label .v__gap, .history__d1 .v__gap, .history__d2 .v__gap { height: calc(var(--u) * 13); } /* 작은 글자: 22 → 13 */
 .history__label, .history__d1, .history__d2 { top: calc(var(--u) * 38); font: 500 calc(var(--u) * 18) / calc(var(--u) * 22) "Pretendard", "Noto Sans KR Hanja", sans-serif; letter-spacing: calc(var(--u) * -.36); }
 .history__label { left: calc(var(--u) * 42); }
 .history__d1 { left: calc(var(--u) * 225); }
@@ -139,9 +144,8 @@ a { color: inherit; text-decoration: none; }
 .history__frame { position: absolute; inset: 0; }
 .history__mapea { position: absolute; top: 0; left: calc(var(--u) * 482); width: calc(var(--u) * 777); height: calc(var(--u) * 1122); }
 .history__object { position: absolute; top: calc(var(--u) * 150); left: calc(var(--u) * 1293); width: calc(var(--u) * 487); height: calc(var(--u) * 678); }
-.history__copy { position: absolute; top: calc(var(--u) * 848); left: calc(var(--u) * 1293); width: calc(var(--u) * 487); color: #4f4f4f; font: 500 calc(var(--u) * 16) / calc(var(--u) * 22) "Pretendard", "Noto Sans KR Hanja", sans-serif; letter-spacing: calc(var(--u) * -.32); }
-.history__copy h3 { margin-bottom: calc(var(--u) * 4); font-size: calc(var(--u) * 18); letter-spacing: calc(var(--u) * -.36); line-height: calc(var(--u) * 25); }
-.history__copy2 { margin-top: calc(var(--u) * 10); }
+.history__copy { position: absolute; top: calc(var(--u) * 848); left: calc(var(--u) * 1293); width: calc(var(--u) * 487); color: #363636; font: 500 calc(var(--u) * 18) / 1.4 "Pretendard", "Noto Sans KR Hanja", sans-serif; letter-spacing: calc(var(--u) * -.36); }
+.history__copy h3 { margin-bottom: calc(var(--u) * 4); color: #121212; font-size: calc(var(--u) * 22); letter-spacing: calc(var(--u) * -.44); }
 
 /* 3. 브랜드의 현대적 해석 */
 .system { height: calc(var(--u) * 1617); background: #edebe7; }
@@ -164,7 +168,7 @@ a { color: inherit; text-decoration: none; }
 .card__scent { margin-bottom: calc(var(--u) * 4); color: #000; }
 .card__when { margin-top: calc(var(--u) * 12); color: #666; }
 
-.history__copy p, .card__desc, .card__bottom p, .layering__copy p { position: relative; top: calc(var(--u) * 0.6); }
+.card__desc, .card__bottom p, .layering__copy p { position: relative; top: calc(var(--u) * 0.6); }
 
 /* 4. 밀도의 향 레이어링 */
 .layering { height: calc(var(--u) * 1074); background: #fff; }
@@ -217,12 +221,12 @@ a { color: inherit; text-decoration: none; }
 .nature__paper { position: absolute; top: calc(var(--u) * -366); left: calc(var(--u) * 259); width: calc(var(--u) * 1382); height: calc(var(--u) * 1940); object-fit: cover; mix-blend-mode: multiply; opacity: .3; transform: rotate(90deg); }
 .nature__items { position: absolute; inset: 0; }
 .ingredient__img { position: absolute; top: calc(var(--u) * 120); left: calc(var(--u) * var(--x)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * 427); }
-.flag { position: absolute; top: calc(var(--u) * -114); left: calc(var(--u) * var(--x)); width: calc(var(--u) * 50); height: calc(var(--u) * 981); }
-.flag__pole { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 940); background: #91a077; box-shadow: calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, .25); }
+.flag { position: absolute; top: calc(var(--u) * -114); left: calc(var(--u) * var(--x)); width: calc(var(--u) * 50); height: calc(var(--u) * 981); filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 4) rgba(0, 0, 0, .25)); }
+.flag__pole { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 940); background: #91a077; }
 .flag__text { position: absolute; top: calc(var(--u) * 666); left: 50%; color: #fff; font: 700 calc(var(--u) * 20) / calc(var(--u) * 26) "Bookk Myungjo", serif; letter-spacing: calc(var(--u) * -.4); text-align: center; white-space: nowrap; transform: translateX(-50%); }
 .flag__text span { display: block; }
 .flag__text em { display: block; font-family: "Pretendard", "Noto Sans KR Hanja", sans-serif; font-weight: 500; }
-.flag__tip { position: absolute; top: calc(var(--u) * 928); left: calc(var(--u) * -10); width: calc(var(--u) * 66); height: calc(var(--u) * 57); transform: rotate(180deg); }
+.flag__tip { position: absolute; top: calc(var(--u) * 928); left: calc(var(--u) * -10); width: calc(var(--u) * 66); height: calc(var(--u) * 57); transform: rotate(180deg); clip-path: polygon(46.97% 7.018%, 84.848% 78.947%, 9.091% 78.947%); } /* 그림자는 .flag 전체에 한 번만: 삼각형 위쪽에는 생기지 않는다 */
 .nature__head { position: absolute; top: calc(var(--u) * 966); left: calc(var(--u) * 140); }
 .nature__head .lead { margin-top: calc(var(--u) * 10); font-weight: 400; }
 
@@ -431,6 +435,7 @@ a { color: inherit; text-decoration: none; }
   text-decoration: underline;
   text-underline-offset: calc(var(--u) * 5);
   text-decoration-thickness: 2.5%;
+  text-underline-offset: calc(var(--u) * 6);
   text-decoration-skip-ink: none;
 }
 
@@ -700,13 +705,13 @@ a { color: inherit; text-decoration: none; }
 /* ── 애니메이션: Figma `소개 에니메이션` 주석 ── */
 /* 2. 이미지 마스크 리빌 (우→좌): 가운데 마패는 그대로, 뒤의 밝은 프레임 전체 */
 .motion .history__frame { clip-path: inset(0 0 0 100%); }
-.motion .history__frame.is-in { clip-path: inset(0 0 0 7.2917%); transition: clip-path 1800ms cubic-bezier(.65, 0, .35, 1); }
+.motion .history__frame.is-in { clip-path: inset(0 0 0 7.2917%); transition: clip-path 1300ms cubic-bezier(.65, 0, .35, 1); }
 
 /* 3·5. 순차 등장 */
 .motion [data-seq]:not(.is-in) { opacity: 0; translate: 0 calc(var(--u) * 56); }
 .motion [data-seq].is-in { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); transition-delay: var(--seq-delay, 0ms); }
 .motion .card.is-in { transition-duration: 1500ms, 1800ms; }
-.motion .spec:not(.is-in) { opacity: 0; translate: 0 calc(var(--u) * 40); }
+.motion .spec:not(.is-in) { opacity: 0; translate: 0 calc(var(--u) * 40); transition: opacity 600ms ease, translate 700ms ease; }
 .motion .spec.is-in { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); transition-delay: var(--seq-delay, 0ms); }
 
 /* 4. 스크롤: 화면 고정 후 한 번에 한 단계씩 */
@@ -717,8 +722,12 @@ a { color: inherit; text-decoration: none; }
 /* 6. 자연의 향: 왼쪽부터 하나씩, 위에서 아래로 */
 .motion .flag { translate: 0 -110%; }
 .motion .ingredient__img { opacity: 0; translate: 0 calc(var(--u) * -120); }
-.motion .nature.is-in .flag { translate: 0 0; transition: translate 1500ms cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i) * 550ms); }
-.motion .nature.is-in .ingredient__img { opacity: 1; translate: 0 0; transition: opacity 900ms ease, translate 1200ms cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i) * 550ms + 450ms); }
+.motion .nature.is-in .flag { translate: 0 0; transition: translate 2000ms cubic-bezier(.3, .8, .35, 1); transition-delay: calc(var(--i) * 700ms); }
+.motion .nature.is-in .ingredient__img { opacity: 1; translate: 0 0; transition: opacity 1200ms ease, translate 1600ms cubic-bezier(.3, .8, .35, 1); transition-delay: calc(var(--i) * 700ms + 700ms); }
+
+.motion .nature__head.is-ready:not(.is-in) > * { opacity: 0; translate: 0 calc(var(--u) * 56); }
+.motion .nature__head.is-in > * { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); }
+.motion .nature__head.is-in > .lead { transition-delay: 200ms; }
 
 /* 7·8. 메인 페이지와 동일 */
 .motion .lifestyle__stage { clip-path: inset(calc(var(--expand-shrink, 0) * 9%) calc(var(--expand-shrink, 0) * 12%)); }

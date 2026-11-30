@@ -29,35 +29,30 @@ if (document.documentElement.classList.contains("motion")) {
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = (t) => t * t * (3 - 2 * t);
 
-  // 화면에 들어오면 한 번 재생하고 그대로 유지한다. 페이지를 끝까지 보면(맨 아래 또는 다시 맨 위)
-  // 모두 되돌려 다음에 볼 때 또 재생한다. 화면에 보이는 것은 벗어난 뒤에 되돌린다.
+  // 화면에 들어오면 재생하고 그대로 유지한다. 그 섹션이 화면에서 완전히 벗어나면
+  // 섹션 안의 애니메이션을 한꺼번에 되돌려, 다시 볼 때 또 재생한다.
   // 이동(translate) 중인 위치에 영향받지 않도록 레이아웃 좌표로 판단한다.
   const watched = [];
-  const watch = (element, enter, onEnter, onLeave) => watched.push({ element, enter, onEnter, onLeave, active: false, expired: false });
+  const watch = (element, enter, onEnter, onLeave) => watched.push({ element, enter, onEnter, onLeave, section: element.closest("section, footer"), active: false });
   const toggle = (element, name, enter) => watch(element, enter, () => element.classList.add(name), () => element.classList.remove(name));
   const layoutTop = (element) => {
     let top = 0;
     for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
     return top;
   };
-  let lastEnd = "top";
   const updateWatched = () => {
     const vh = innerHeight;
-    const end = scrollY + vh >= document.documentElement.scrollHeight - 2 ? "bottom" : scrollY <= 2 ? "top" : lastEnd;
-    if (end !== lastEnd) {
-      lastEnd = end;
-      watched.forEach((item) => { item.expired = item.active; });
-    }
     watched.map((item) => {
       const top = layoutTop(item.element) - scrollY;
-      return { item, top, bottom: top + item.element.offsetHeight };
-    }).forEach(({ item, top, bottom }) => {
-      if (!item.active && top < vh * item.enter && bottom > vh * .05) {
+      const sectionTop = layoutTop(item.section) - scrollY;
+      const gone = sectionTop >= vh || sectionTop + item.section.offsetHeight <= 0;
+      return { item, top, bottom: top + item.element.offsetHeight, gone };
+    }).forEach(({ item, top, bottom, gone }) => {
+      if (!item.active && !gone && top < vh * item.enter && bottom > vh * .05) {
         item.active = true;
         item.onEnter();
-      } else if (item.expired && (top >= vh || bottom <= 0)) {
+      } else if (item.active && gone) {
         item.active = false;
-        item.expired = false;
         item.onLeave();
       }
     });
@@ -80,16 +75,43 @@ if (document.documentElement.classList.contains("motion")) {
   // 3. 카드 순차 등장
   watchInOrder($$(".card"), .8, 500);
 
-  // 5. 이미지 순차 등장 + 가운데 글은 스크롤에 따라 하나씩
+  // 5. 이미지 순차 등장 + 가운데 글 순차 등장
   const carryImages = $$(".carry [data-seq]");
   carryImages.forEach((image) => image.style.setProperty("--seq-delay", `${image.dataset.seq * 350}ms`));
   watch($(".carry"), .55,
     () => carryImages.forEach((image) => image.classList.add("is-in")),
     () => carryImages.forEach((image) => image.classList.remove("is-in")));
-  watchInOrder($$(".spec"), .75, 450);
+  // 섹션이 나타나면 글 4개가 이어서 순차 등장한다(더 스크롤하지 않아도 됨).
+  // 올라갈 때: 이미 나타나 있다가 화면 아래쪽에 닿으면 하나씩 사라진다
+  const carry = $(".carry");
+  const specs = $$(".spec");
+  let specScroll = scrollY;
+  const updateSpecs = () => {
+    const up = scrollY < specScroll;
+    specScroll = scrollY;
+    const vh = innerHeight;
+    const reached = layoutTop(carry) - scrollY < vh * .55;
+    let order = 0;
+    specs.forEach((spec) => {
+      const top = layoutTop(spec) - scrollY;
+      const shown = spec.classList.contains("is-in");
+      if (shown && (!reached || (up && top > vh * .8))) {
+        spec.classList.remove("is-in");
+      } else if (!shown && reached && !(up && top > vh * .8)) {
+        // 화면 위로 지나간 글은 기다리지 않고 나타난 상태로 둔다
+        const passed = top + spec.offsetHeight <= 0;
+        spec.style.setProperty("--seq-delay", `${passed ? 0 : 350 * order++}ms`);
+        spec.classList.add("is-in");
+      }
+    });
+  };
 
   // 6. 원료가 왼쪽부터 하나씩 위에서 아래로
   toggle($(".nature"), "is-in", .6);
+  // 하단 글: 화면에 나타나면 페이드 업 (스크립트가 준비됐을 때만 숨겨 둔다)
+  const natureHead = $(".nature__head");
+  natureHead.classList.add("is-ready");
+  toggle(natureHead, "is-in", .99);
 
   // 4. 스크롤: 화면 고정 후 08:00 AM → 01:00 PM → 08:00 PM. 한 번 움직이면 한 단계
   const layering = $(".layering");
@@ -282,9 +304,9 @@ if (document.documentElement.classList.contains("motion")) {
   updateMotion = () => {
     updateLayering();
     updateWatched();
-    // 한 번 펼쳐지면 되돌릴 때까지 펼쳐진 채로 둔다
+    updateSpecs();
+    // 한 번 펼쳐지면 섹션을 벗어날 때까지 펼쳐진 채로 둔다
     expanded = Math.max(expanded, clamp01((innerHeight - layoutTop(lifestyleStage) + scrollY) / (innerHeight * .85)));
-    if (layoutTop(lifestyleStage) + lifestyleStage.offsetHeight <= scrollY && !watched.some((item) => item.element === lifestyleStage && item.active)) expanded = 0;
     lifestyleStage.style.setProperty("--expand-shrink", (1 - expanded).toFixed(3));
   };
 }
